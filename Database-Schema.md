@@ -8,26 +8,10 @@
 | `username`       | string(30) | not null, unique          |
 | `email`          | string(256)| not null, unique          |
 | `hashedPassword` | string     | not null                  |
-| `createdAt`      | datetime   | not null                  |
-| `updatedAt`      | datetime   | not null                  |
+| `created_at`     | timestamp  | not null                  |
+| `updated_at`     | timestamp  | not null                  |
 
-- SQL `hasMany` `months` association
-
-## [](#months)`months`
-
-| column name   | data type | details                        |
-| ------------- | --------- | ------------------------------ |
-| `id`          | integer   | not null, primary key          |
-| `month_int`   | integer   | not null                       |
-| `year_int`    | integer   | not null                       |
-| `total_amount`| float     | not null, default=0            |
-| `total_paid`  | float     | not null, default=0            |
-| `user_id`     | integer   | not null, foreign key          |
-| `createdAt`   | datetime  | not null                       |
-| `updatedAt`   | datetime  | not null                       |
-
-- `user_id` references `users` table
-- SQL `belongsTo` `users` association
+- SQL `hasMany` `groups` association
 
 ## [](#budget_groups)`budget_groups`
 
@@ -35,28 +19,42 @@
 | ------------- | --------- | ------------------------------ |
 | `id`          | integer   | not null, primary key          |
 | `title`       | string(25)| not null                       |
-| `description` | string(50)|                                |
-| `total_amount`| float     | not null, default=0            |
-| `total_paid`  | float     | not null, default=0            |
-| `month_id`    | integer   | not null, foreign key          |
-| `createdAt`   | datetime  | not null                       |
-| `updatedAt`   | datetime  | not null                       |
+| `month_int`   | integer   | not null                       |
+| `year_int`    | integer   | not null                       |
+| `user_id`     | integer   | not null, foreign key          |
+| `created_at`  | timestamp | not null                       |
+| `updated_at`  | timestamp | not null                       |
 
-- `month_id` references `months` table
-- SQL `belongsTo` `months` association
+- `user_id` references `users` table
+- SQL `belongsTo` `users` association
 
 ## [](#budget_items)`budget_items`
 
-| column name  | data type | details                        |
-| ------------ | --------- | ------------------------------ |
-| `id`         | integer   | not null, primary key          |
-| `title`      | string(25)| not null                       |
-| `description`| string(50)|                                |
-| `amount  `   | float     | not null                       |
-| `paid`       | float     | not null, default=0            |
-| `group_id`   | integer   | not null, foreign key          |
-| `createdAt`  | datetime  | not null                       |
-| `updatedAt`  | datetime  | not null                       |
+| column name      | data type | details                        |
+| ---------------- | --------- | ------------------------------ |
+| `id`             | integer   | not null, primary key          |
+| `title`          | string(25)| not null                       |
+| `description`    | string(50)|                                |
+| `expected_amount`| float     | not null                       |
+| `group_id`       | integer   | not null, foreign key          |
+| `due_date`       | date      |                                |
+| `created_at`     | timestamp | not null                       |
+| `updated_at`     | timestamp | not null                       |
 
 - `group_id` references `budget_groups` table
 - SQL `belongsTo` `budget_groups` association
+
+## [](#transactions)`transactions`
+
+| column name      | data type | details                        |
+| ---------------- | --------- | ------------------------------ |
+| `id`             | integer   | not null, primary key          |
+| `title`          | string(25)| not null                       |
+| `amount`         | float     | not null                       |
+| `budget_item_id` | integer   | not null, foreign key          |
+| `date`           | date      | not null                       |
+| `created_at`     | timestamp | not null                       |
+| `updated_at`     | timestamp | not null                       |
+
+- `budget_item_id` references `budget_items` table
+- SQL `belongsTo` `budget_items` association
