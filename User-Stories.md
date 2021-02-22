@@ -8,9 +8,17 @@
 
 ### As an unauthenticated user I want to be directed to a login/register page so that I can get an account or login to manage a budget.
 
+- [ ] What information does a user need to provide to create an account?: **A unique username, a unique email and a valid password. Passwords are obscured and must be confirmed to submit for validation.**
+- [ ] How is data validated during user sign-ups or logins?: **Frontend JavaScript will detect errors that can be handled on the frontend, e.g. email address, username and password validations. All form data received from the frontend client will undergo route validation.**
 - [ ] What happens when a user successfully creates an account?: **They are redirected to the budget (home) view.**
 - [ ] Does a user need to login after they register? **NO! They are logged in automatically and then redirected.**
-- [ ] What are the URLs for logging in an registration?: **`/login` and `/sign-up`**
+- [ ] What are the URLs for logging in and registration?: **`/login` and `/sign-up`...API routes that handle auth are `/api/auth/login` and `/api/auth/sign-up`**
+
+### As a user who has recently logged in I want to not need to log in every time I navigate to application views and pages so that I can save time and effort while managing my budget.
+
+- [ ] What methods will be employed to accomplish persistent frontend session state?: **Session cookie, managed by Flask.**
+- [ ] How does the application authenticate user claims in the session token?: **The frontend can send a GET request to `api/auth` to authenticate the user, provided the request contains the session token. If the token is valid then the user details of the token are sent back to the frontend client. Otherwise the response will be `unauthorized`.**
+- [ ] How often will a user need to re-authenticate themselves? **If a session cookie exists and the user accesses an authorized resource then the cookie ought to be "refreshed" at the time of access. From the latest refresh a cookie should exist for no more than 1 hour. At the point of expiration the frontend client should automatically delete the cookie. To prevent use of old cookies to access resources, the session cookie should be assessed for its expiry datetime, which should be encrypted in session cookie.**
 
 ## 2. Budget (Home) View Stories
 
@@ -82,7 +90,7 @@
 - [ ] What happens if a user selects a month that is not adjacent to an active month?: **The frontend application doesn't allow for activating months that are not adjacent to an active month. Because the application requires a previous adjacent active month to copy data, activating isolated months in this manner is prohibited.**
 - [ ] Can the user activate more months than only the next month? e.g. if the current month is February then can a user create active months March, April and May?: **Yes. As long as a chain of active months is established left of the newly active month then several months can be active in advance.**
 - [ ] Is there a limit to how many months in advance a budget can extend into the future?: **No, however unadvised, there can be unlimited advanced active months in a budget, up to the user's discretion.**
-- [ ] Can a user mark an advance active month as inactive?: **No, once a month is created and active it cannot be deleted unless the user is deleted from the system, and cascade deletion deletes there related records, i.e. months, groups and items.**
+- [ ] Can a user mark an advance active month as inactive?: **No, once a month is created and active it cannot be deleted unless the user is deleted from the system, and cascade deletion removes the related records, i.e. months, groups and items.**
 
 ### As a user I want to be able to view other months' budgets so that I can see my spending habits.
 
