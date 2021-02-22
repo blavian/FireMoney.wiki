@@ -44,6 +44,7 @@
 
 - `group_id` references `budget_groups` table
 - SQL `belongsTo` `budget_groups` association
+- SQL `hasMany` `transactions` association
 
 ## [](#transactions)`transactions`
 
@@ -59,5 +60,5 @@
 
 - `budget_item_id` references `budget_items` table
 - SQL `belongsTo` `budget_items` association
-      
+
 ![database schema](https://i.imgur.com/tozzAE0.png)
