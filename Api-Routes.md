@@ -16,11 +16,11 @@ Logs a user in with credentials. A successful login attempt yields a session tok
 | `user_not_found` | 404 | Route validation passed; User lookup by email yields no results |
 | `password_is_incorrect` | 400 | Route validation passed; user account located; JSON password value hash does not match the user account password hash |
 
-### POST /api/auth/sign-up
+## POST /api/auth/sign-up
 
 Registers a new user account. On successful registration a user is automatically logged in and redirected to the home (budget) view.
 
-## Body Parameters
+### Body Parameters
 | Name | Type | |
 |-|-|-|
 | `username` | `string` | Must be unique; may only contain alphanumeric characters, dashes (-), underscores (_) and cannot contain whitespace.
