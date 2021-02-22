@@ -7,7 +7,7 @@
 | `id`             | integer    | not null, primary key     |
 | `username`       | string(30) | not null, unique          |
 | `email`          | string(256)| not null, unique          |
-| `hashedPassword` | string     | not null                  |
+| `hashedPassword` | binary     | not null                  |
 | `created_at`     | timestamp  | not null                  |
 | `updated_at`     | timestamp  | not null                  |
 
@@ -58,3 +58,4 @@
 
 - `budget_item_id` references `budget_items` table
 - SQL `belongsTo` `budget_items` association
+
