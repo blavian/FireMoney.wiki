@@ -11,7 +11,7 @@
 | `created_at`     | timestamp  | not null                  |
 | `updated_at`     | timestamp  | not null                  |
 
-- SQL `hasMany` `groups` association
+- SQL `hasMany` `budget_groups` association
 
 ## [](#budget_groups)`budget_groups`
 
@@ -27,6 +27,7 @@
 
 - `user_id` references `users` table
 - SQL `belongsTo` `users` association
+- SQL `hasMany` `budget_items` association
 
 ## [](#budget_items)`budget_items`
 
